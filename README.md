@@ -304,13 +304,16 @@ Therefore, -5 in 8-bit two's complement is `11111011`.
 
 **Important:** The same binary pattern can represent different values depending on whether it is interpreted as signed or unsigned.
 
-
+**Unsigned Integer Program**
 <img width="958" height="533" alt="riscvday1last1" src="https://github.com/user-attachments/assets/8cac8087-7357-473c-b9c4-5607a62589d5" />
 
+**Output of Unsigned Integer Program**
 <img width="959" height="536" alt="riscvday1last0" src="https://github.com/user-attachments/assets/35a2965d-af80-4d95-b945-19353788d464" />
 
+**Signed Integer Program**
 <img width="959" height="525" alt="riscvlastday1" src="https://github.com/user-attachments/assets/ed3e1338-ab57-46fa-b6ee-9e8fbe57c999" />
 
+**Output of Signed Integer Program**
 <img width="958" height="514" alt="riscvlastday3" src="https://github.com/user-attachments/assets/54ffc48f-cd5b-4fe0-ac60-88808b7a53e6" />
 
 
