@@ -213,6 +213,7 @@ Spike simulates the RISC-V processor and helps us understand program execution.
 **Output of First N Natural Numbers**
 
 <img width="959" height="533" alt="riscv1-4" src="https://github.com/user-attachments/assets/637fa4b6-32dc-4eb2-b7ab-d82e3a2eb956" />
+
 **Understanding RISC-V Machine Code**
 
 <img width="959" height="539" alt="riscv1-6" src="https://github.com/user-attachments/assets/f2bc9ef5-1e10-4244-84ac-48eca66d1622" />
