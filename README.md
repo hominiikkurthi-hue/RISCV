@@ -218,6 +218,10 @@ Spike simulates the RISC-V processor and helps us understand program execution.
 <img width="959" height="533" alt="riscv1-5" src="https://github.com/user-attachments/assets/81dbce53-d8d4-4cf0-9e33-899f7cdaa0a1" />
 
 
+<img width="959" height="539" alt="riscv1-6" src="https://github.com/user-attachments/assets/f2bc9ef5-1e10-4244-84ac-48eca66d1622" />
+
+<img width="959" height="536" alt="riscv1-7lab2" src="https://github.com/user-attachments/assets/9e158b46-4c9f-4870-89fd-b77c761ff2a2" />
+
 
 
 
@@ -307,6 +311,16 @@ Example: Represent -5 using 8 bits.
 Therefore, -5 in 8-bit two's complement is `11111011`.
 
 **Important:** The same binary pattern can represent different values depending on whether it is interpreted as signed or unsigned.
+
+
+<img width="958" height="533" alt="riscvday1last1" src="https://github.com/user-attachments/assets/8cac8087-7357-473c-b9c4-5607a62589d5" />
+
+<img width="959" height="536" alt="riscvday1last0" src="https://github.com/user-attachments/assets/35a2965d-af80-4d95-b945-19353788d464" />
+
+<img width="959" height="525" alt="riscvlastday1" src="https://github.com/user-attachments/assets/ed3e1338-ab57-46fa-b6ee-9e8fbe57c999" />
+
+<img width="958" height="514" alt="riscvlastday3" src="https://github.com/user-attachments/assets/54ffc48f-cd5b-4fe0-ac60-88808b7a53e6" />
+
 
 
 
