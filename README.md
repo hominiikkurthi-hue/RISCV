@@ -205,26 +205,18 @@ spike pk sum_to_n.elf
 Spike simulates the RISC-V processor and helps us understand program execution.
 
 **Outputs**
+
 **C Program: Sum of First N Natural Numbers**
 
 <img width="959" height="539" alt="day1sumitoncode" src="https://github.com/user-attachments/assets/cd3eeced-11f6-4784-8b33-751fa2be0184" />
 
-**RISC-V Toolchain Setup and Configuration**
+**Output of First N Natural Numbers**
 
 <img width="959" height="533" alt="riscv1-4" src="https://github.com/user-attachments/assets/637fa4b6-32dc-4eb2-b7ab-d82e3a2eb956" />
-
-**Compiling and Executing the RISC-V Program**
-
-<img width="959" height="533" alt="riscv1-5" src="https://github.com/user-attachments/assets/81dbce53-d8d4-4cf0-9e33-899f7cdaa0a1" />
-
+**Understanding RISC-V Machine Code**
 
 <img width="959" height="539" alt="riscv1-6" src="https://github.com/user-attachments/assets/f2bc9ef5-1e10-4244-84ac-48eca66d1622" />
-
 <img width="959" height="536" alt="riscv1-7lab2" src="https://github.com/user-attachments/assets/9e158b46-4c9f-4870-89fd-b77c761ff2a2" />
-
-
-
-
 
 ## 10. Understanding Data Representation
 
