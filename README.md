@@ -308,6 +308,8 @@ Therefore, -5 in 8-bit two's complement is `11111011`.
 
 **Important:** The same binary pattern can represent different values depending on whether it is interpreted as signed or unsigned.
 
+
+
 ## 11. Introduction to RISC-V Registers
 
 RISC-V provides 32 general-purpose integer registers.
