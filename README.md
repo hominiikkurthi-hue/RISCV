@@ -45,7 +45,7 @@ It defines the instructions that a processor can understand and execute.
 - Allows custom instruction extensions.
 - Suitable for embedded systems, processors, and research.
   
-**RISCV ISA**
+
 <img width="549" height="364" alt="image" src="https://github.com/user-attachments/assets/887838bd-bfe4-4a5e-b635-3e41f619e4e2" />
 
 
