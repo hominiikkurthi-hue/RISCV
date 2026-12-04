@@ -377,5 +377,4 @@ After completing Day 1, the important concepts learned are:
 Day 1 provided a foundation for understanding RISC-V architecture and processor instruction execution. These concepts will help us move towards assembly programming, processor architecture, and practical RISC-V development in the upcoming sessions.
 
 ---
-
-**Learning Journey:** RISC-V Architecture | ISA | GNU Toolchain | Data Repre
+**Learning Journey:** RISC-V Architecture | ISA | GNU Toolchain | Data Representation | Processor Fundamentals
