@@ -744,7 +744,7 @@ The validity signal provides a way to distinguish valid transactions from inacti
 <img width="959" height="460" alt="riscvday3vadilition1" src="https://github.com/user-attachments/assets/5b627ec8-f945-4d9a-b7d3-5aebeb659880" />
 
 
-## 15. Key Takeaways
+## 13. Key Takeaways
 
 The Day 3 workshop covered the transition from fundamental digital logic to more structured hardware design using TL-Verilog.
 
@@ -760,7 +760,7 @@ The Day 3 workshop covered the transition from fundamental digital logic to more
 | Pipeline Control | Validity and transaction management |
 | Power Optimization | Clock gating concepts |
 
-## 16. Conclusion
+## 14. Conclusion
 
 Day 3 provided practical exposure to the methodology of digital hardware design using TL-Verilog and Makerchip.
 
@@ -770,7 +770,7 @@ An important takeaway was understanding how TL-Verilog simplifies pipeline descr
 
 The concepts covered in this session establish the foundation for understanding datapath construction, control logic and pipeline organization in a RISC-V processor.
 
-## 17. References
+## 15. References
 
 - [RISC-V MYTH Workshop – Day 03 Reference](https://github.com/ananyarf/RISC-V-MYTH/tree/main/Day-03-RISC-V)
 - [Makerchip IDE](https://makerchip.com/)
