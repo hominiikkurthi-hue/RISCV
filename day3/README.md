@@ -151,9 +151,6 @@ Multiple full adders can be connected to construct a multi-bit ripple-carry adde
 
 For example, four cascaded full adders form a 4-bit ripple-carry adder.
 
-**Screenshot – Full Adder Implementation**
-
-![Full Adder](images/03_full_adder.png)
 
 ### 4.2 Multiplexer (MUX)
 
@@ -633,7 +630,8 @@ When validity is deasserted, the associated pipeline data can be treated as don'
 
 **Screenshot – Validity-Based Pipeline**
 
-![Validity](images/11_validity_pipeline.png)
+<img width="955" height="506" alt="riscvday3vadilation" src="https://github.com/user-attachments/assets/840f97c0-7b8d-4011-b5b6-a8dae841a133" />
+
 
 ### 10.1 Validity and Clock Gating
 
@@ -732,7 +730,8 @@ The final stage maintains an accumulated distance.
 
 **Screenshot – Pythagoras Pipeline with Validity**
 
-![Pythagoras Validity](images/12_pythagoras_validity.png)
+<img width="959" height="472" alt="riscvday3vadilation1" src="https://github.com/user-attachments/assets/8764702c-a5b4-490c-a05a-ffcd6d8bb44f" />
+
 
 ## 12. Two-Cycle Calculator with Validity
 
@@ -750,92 +749,10 @@ This exercise demonstrates the combination of:
 - Pipeline output control.
 
 The validity signal provides a way to distinguish valid transactions from inactive pipeline cycles.
+**Output**
 
-## 14. Hierarchical Design in TL-Verilog
+<img width="959" height="460" alt="riscvday3vadilition1" src="https://github.com/user-attachments/assets/5b627ec8-f945-4d9a-b7d3-5aebeb659880" />
 
-Hierarchy is used to organize a complex hardware design into smaller, logically related sections.
-
-It allows repeated hardware structures to be represented efficiently without duplicating the same implementation.
-
-In TL-Verilog, hierarchical scopes are represented using the `/` prefix, while pipeline scopes and timing stages are represented using `|` and `@` respectively.
-
-### 14.1 Scope Types
-
-| Notation | Description | Purpose |
-|---|---|---|
-| `|name` | Pipeline scope | Defines a pipeline |
-| `/name` | Hierarchical scope | Groups and organizes hardware |
-| `@n` | Pipeline stage | Specifies the timing stage |
-
-### 14.2 Example – Distance Calculation
-
-Consider the calculation of distance from the origin using the Pythagoras theorem.
-
-```text
-Distance = sqrt(x² + y²)
-```
-
-**TL-Verilog Implementation:**
-
-```verilog
-\TLV
-   |calc
-      /coord[1:0]
-         @1
-            $sq[9:0] = $value[3:0] ** 2;
-
-      @2
-         $cc_sq[10:0] = /coord[0]$sq + /coord[1]$sq;
-
-      @3
-         $cc[4:0] = sqrt($cc_sq);
-```
-
-### 14.3 Understanding Hierarchical Replication
-
-```verilog
-/coord[1:0]
-```
-
-This creates two instances:
-
-```text
-/coord[0]
-/coord[1]
-```
-
-Each instance contains its own `$value` and `$sq` signals and performs the same squaring operation independently.
-
-This is conceptually similar to an array of module instances or a Verilog generate construct.
-
-### 14.4 Accessing Signals Across Hierarchical Scopes
-
-Within a hierarchical scope, signals can be referenced directly.
-
-```verilog
-$sq
-```
-
-To access a signal from another scope, the hierarchical path is used.
-
-```verilog
-/coord[0]$sq
-/coord[1]$sq
-```
-
-This allows signals from different replicated instances to be accessed and combined.
-
-### 14.5 Benefits of Hierarchical Design
-
-- Reduces repetitive code.
-- Supports scalable hardware replication.
-- Organizes related signals into logical groups.
-- Simplifies complex design structures.
-- Improves code readability and maintainability.
-
-**Screenshot – Hierarchical Design**
-
-![Hierarchical Design](images/14_hierarchical_design.png)
 
 ## 15. Key Takeaways
 
@@ -852,8 +769,6 @@ The Day 3 workshop covered the transition from fundamental digital logic to more
 | Performance | Throughput, latency and clock frequency |
 | Pipeline Control | Validity and transaction management |
 | Power Optimization | Clock gating concepts |
-| Visualization | Waveforms, NAV-TLV and VIZ |
-| Hierarchical Design | Scope creation and hardware replication |
 
 ## 16. Conclusion
 
