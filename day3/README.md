@@ -180,7 +180,8 @@ Larger multiplexers can be constructed by combining smaller multiplexers.
 
 **Screenshot – Multiplexer Implementation**
 
-![Multiplexer](images/04_multiplexer.png)
+<img width="959" height="475" alt="day3commux" src="https://github.com/user-attachments/assets/8a2a350a-daee-4ce9-aa27-99fdaf450612" />
+
 
 ### 3.3 Basic Logic Operations in TL-Verilog
 
@@ -198,6 +199,9 @@ $out = $in1 ^ $in2;
 ```
 
 These expressions demonstrate the implementation of NOT, AND, OR and XOR operations.
+
+<img width="959" height="539" alt="day3combinationalgates" src="https://github.com/user-attachments/assets/a93d03a6-290a-402f-9d73-19e660b42111" />
+
 
 ### 3.4 Vector Operations
 
@@ -218,6 +222,11 @@ $out[4:0] = $in1[3:0] + $in2[3:0];
 | `$out[4:0]` | 5 bits | Addition result |
 
 A 5-bit output is used to accommodate a possible carry generated while adding two 4-bit unsigned operands.
+
+**Output**
+
+<img width="959" height="494" alt="day3combinationaladdition" src="https://github.com/user-attachments/assets/9cc6c457-e1d4-40f8-9895-c266874e93f7" />
+
 
 ### 3.5 Combinational Calculator
 
@@ -269,7 +278,6 @@ The division operation includes a zero-divisor check. If the divisor is zero, th
 
 **Screenshot – Combinational Calculator**
 
-![Combinational Calculator](images/05_combinational_calculator.png)
 
 ## 4. Makerchip IDE – Initial Setup
 
