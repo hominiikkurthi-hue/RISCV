@@ -440,7 +440,8 @@ The intermediate results are transferred between stages using pipeline registers
 
 **Screenshot – Pythagoras Pipeline**
 
-<img width="953" height="479" alt="riscvday3pipleninecalc1" src="https://github.com/user-attachments/assets/aa6ce2e4-b341-430d-b3f4-5923e436d7be" />
+<img width="956" height="470" alt="day3pipelinepytha" src="https://github.com/user-attachments/assets/17cc1762-9eda-464e-87c1-78f107841a2a" />
+
 
 
 ### 6.3 Pipeline Retiming
@@ -479,18 +480,6 @@ The total combinational delay can become large.
 
 By dividing the calculation into separate stages, the clock period is determined by the delay of the slowest pipeline stage rather than the combined delay of all operations.
 
-### Pipeline Execution Example
-
-| Clock Cycle | Stage 1 | Stage 2 | Stage 3 |
-|---|---|---|---|
-| 1 | A | – | – |
-| 2 | B | A | – |
-| 3 | C | B | A |
-| 4 | D | C | B |
-
-Here, transaction A progresses through the pipeline while subsequent transactions enter earlier stages.
-
-This overlapping execution increases throughput.
 
 **Important Design Considerations:**
 
