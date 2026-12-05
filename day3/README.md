@@ -630,7 +630,7 @@ When validity is deasserted, the associated pipeline data can be treated as don'
 
 **Screenshot – Validity-Based Pipeline**
 
-<img width="955" height="506" alt="riscvday3vadilation" src="https://github.com/user-attachments/assets/840f97c0-7b8d-4011-b5b6-a8dae841a133" />
+
 
 
 ### 10.1 Validity and Clock Gating
@@ -730,7 +730,8 @@ The final stage maintains an accumulated distance.
 
 **Screenshot – Pythagoras Pipeline with Validity**
 
-<img width="959" height="472" alt="riscvday3vadilation1" src="https://github.com/user-attachments/assets/8764702c-a5b4-490c-a05a-ffcd6d8bb44f" />
+<img width="955" height="506" alt="riscvday3vadilation" src="https://github.com/user-attachments/assets/1f81f9eb-1f3f-49f1-9a83-a3f460033761" />
+
 
 
 ## 12. Two-Cycle Calculator with Validity
