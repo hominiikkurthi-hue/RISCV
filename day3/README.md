@@ -59,15 +59,6 @@ The seven fundamental logic gates are:
 | XOR | Y = A ⊕ B | Output is 1 when inputs are different |
 | XNOR | Y = (A ⊕ B)' | Output is 1 when inputs are equal |
 
-### Combined Truth Table
-
-| A | B | AND | OR | NAND | NOR | XOR | XNOR |
-|---|---|---|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
-| 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
-| 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
-| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
-
 ### 2.2 Boolean Operators and Verilog Notation
 
 Boolean expressions can be represented in hardware description languages using different operators.
