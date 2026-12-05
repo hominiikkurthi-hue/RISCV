@@ -596,9 +596,14 @@ In this exercise, the calculator is divided into two stages.
 
 The arithmetic operations are described in stage 1, while result selection and output generation are described in stage 2.
 
+**Screenshot – Single-Cycle Calculator**
+
+<img width="953" height="479" alt="riscvday3pipleninecalc1" src="https://github.com/user-attachments/assets/e555df11-b474-4518-ba32-5600c505098c" />
+
 **Screenshot – Two-Cycle Calculator**
 
-![Two Cycle Calculator](images/10_two_cycle_calculator.png)
+<img width="953" height="467" alt="riscvday3piplinecal2" src="https://github.com/user-attachments/assets/d8a3275f-a1e0-4bfe-ad9b-d0a6f9b711ff" />
+
 
 ## 10. Validity in TL-Verilog
 
@@ -627,11 +632,6 @@ When validity is deasserted, the associated pipeline data can be treated as don'
 - Improves design readability.
 - Helps avoid treating invalid data as meaningful results.
 - Supports optimization by identifying unnecessary computations.
-
-**Screenshot – Validity-Based Pipeline**
-
-
-
 
 ### 10.1 Validity and Clock Gating
 
