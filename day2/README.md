@@ -124,7 +124,8 @@ Effective Address = rs1 + Immediate
 
 **I-Type Instruction Format:**
 
-![I-Type Instruction Format](images/i_type_format.png)
+<img width="922" height="117" alt="image" src="https://github.com/user-attachments/assets/657f3c9e-d97a-402a-9dca-027c8df3a7e5" />
+
 
 ### 5.2 R-Type Instructions – Register Operations
 
@@ -160,7 +161,8 @@ x8 = x24 + x8
 
 **R-Type Instruction Format:**
 
-![R-Type Instruction Format](images/r_type_format.png)
+<img width="1392" height="155" alt="image" src="https://github.com/user-attachments/assets/8f150bbb-0023-4749-af7e-c2188cbfe046" />
+
 
 ### 5.3 S-Type Instructions – Store Operations
 
@@ -198,7 +200,8 @@ Unlike I-Type instructions, S-Type instructions do not contain a destination reg
 
 **S-Type Instruction Format:**
 
-![S-Type Instruction Format](images/s_type_format.png)
+<img width="928" height="95" alt="image" src="https://github.com/user-attachments/assets/29cd6e0f-1657-4985-8739-2f51c14e778c" />
+
 
 ### 5.4 RISC-V Register Unit
 
@@ -253,7 +256,8 @@ The repository contains the required workshop files, scripts, testbench and tool
 
 **Screenshot – Repository Setup**
 
-![Repository Setup](images/01_repository_setup.webp)
+<img width="959" height="539" alt="riscvday2last5" src="https://github.com/user-attachments/assets/a9af51d0-b047-4af0-a21c-f0caf00e57d0" />
+
 
 ### Step 2: Create the C Program
 
@@ -296,7 +300,8 @@ int main() {
 
 **Screenshot – C Program**
 
-![C Program](images/02_c_program.webp)
+<img width="957" height="536" alt="riscvday2last2" src="https://github.com/user-attachments/assets/97a4d259-12b0-4ba2-8a8e-374075442bd2" />
+
 
 ### Step 3: Write the RISC-V Assembly Function
 
@@ -353,7 +358,8 @@ loop:
 
 **Screenshot – Assembly Program**
 
-![Assembly Program](images/03_assembly_program.webp)
+<img width="959" height="539" alt="riscvday2last3" src="https://github.com/user-attachments/assets/d3fe5517-60d9-4f5c-bf8e-aec34083a210" />
+
 
 ### Step 4: Execute the Program Using Spike
 
@@ -382,7 +388,8 @@ The program successfully executed and displayed the expected sum.
 
 **Screenshot – Execution Output**
 
-![Execution Output](images/04_execution_output.webp)
+<img width="959" height="539" alt="riscvday2last4" src="https://github.com/user-attachments/assets/2e35447b-21f7-457b-b910-1344cd73c292" />
+
 
 ## 7. Understanding the RISC-V Disassembly
 
@@ -404,7 +411,8 @@ These instructions help us understand how the processor executes program operati
 
 **Screenshot – RISC-V Disassembly**
 
-![RISC-V Disassembly](images/05_disassembly.webp)
+<img width="959" height="537" alt="riscvday2last1" src="https://github.com/user-attachments/assets/30a2dc70-bdaf-440f-b259-73d4f252d617" />
+
 
 ## 8. Function Calling Convention – Working Flow
 
