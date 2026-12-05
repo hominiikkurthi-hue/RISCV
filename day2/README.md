@@ -1,56 +1,50 @@
-# Day 02 – Application Binary Interface (ABI) in RISC-V
+# Day 2 – Application Binary Interface (ABI)
 
-## 1. Learning Objectives
+## 1. Introduction
 
-The objective of Day 2 is to understand how software communicates with processor hardware using the Application Binary Interface (ABI).
+Day 2 of the RISC-V MYTH Workshop focuses on understanding the Application Binary Interface (ABI) and how software communicates with the RISC-V processor using registers and function calls.
 
-Topics covered:
-- Introduction to Application Binary Interface (ABI).
-- Difference between API and ABI.
-- RISC-V register naming conventions.
-- Understanding XLEN in RISC-V.
-- RV32 and RV64 architectures.
-- Memory organization and byte addressing.
-- Little-endian representation.
-- Load and Store instructions.
-- RISC-V function calling conventions.
-- Register usage and stack operations.
+In this session, I explored how a C program can call an assembly-language function, how arguments are passed through registers, and how the RISC-V processor executes the instructions.
 
----
+I also performed a practical experiment to calculate the sum of numbers from 1 to 9 using a C program and a custom RISC-V assembly function.
 
-## 2. What is Application Binary Interface (ABI)?
+## 2. Objectives
 
-ABI stands for Application Binary Interface.
+- Understand the concept of Application Binary Interface (ABI).
+- Learn the difference between API, ABI and ISA.
+- Understand RISC-V registers and their ABI names.
+- Learn how function arguments are passed through registers.
+- Understand how C programs communicate with assembly functions.
+- Explore RISC-V assembly instructions.
+- Compile and execute a RISC-V program using the Spike simulator.
+- Observe the generated assembly and disassembled instructions.
 
-It defines the rules that allow compiled programs, libraries, and operating systems to communicate with each other at the machine-code level.
+## 3. What is Application Binary Interface (ABI)?
+
+Application Binary Interface (ABI) is a set of rules that defines how compiled software components communicate with each other at the machine-code level.
 
 ABI specifies:
 - How function arguments are passed.
-- How functions return values.
-- Which registers are used and preserved.
-- How the stack is organized.
-- How data is represented in memory.
+- How return values are transferred.
+- Which registers are used for different purposes.
+- How the stack is managed.
+- How functions call and return to other functions.
 
-### Why is ABI important?
+### Difference Between API, ABI and ISA
 
-ABI provides a standard communication method between different software components. It ensures that programs compiled using compatible tools can work together correctly.
+| Term | Full Form | Description |
+|---|---|---|
+| API | Application Programming Interface | Defines how software applications communicate with libraries. |
+| ABI | Application Binary Interface | Defines how compiled programs communicate at the binary level. |
+| ISA | Instruction Set Architecture | Defines the instructions supported by a processor. |
 
-## 3. Difference Between API and ABI
+## 4. RISC-V Registers and ABI Names
 
-| API | ABI |
-|---|---|
-| Application Programming Interface | Application Binary Interface |
-| Works at source-code level | Works at binary-code level |
-| Defines functions and their usage | Defines machine-level calling conventions |
-| Mainly used by programmers | Used by compilers, linkers and operating systems |
+RISC-V contains 32 general-purpose integer registers.
 
-## 4. Introduction to RISC-V Registers
+Each register is identified using its register number (x0–x31) and its corresponding ABI name.
 
-RISC-V provides 32 general-purpose integer registers, numbered from x0 to x31.
-
-Each register has a specific ABI name and purpose.
-
-| Register | ABI Name | Description |
+| Register | ABI Name | Purpose |
 |---|---|---|
 | x0 | zero | Always contains zero |
 | x1 | ra | Return address |
@@ -59,265 +53,282 @@ Each register has a specific ABI name and purpose.
 | x4 | tp | Thread pointer |
 | x5–x7 | t0–t2 | Temporary registers |
 | x8–x9 | s0–s1 | Saved registers |
-| x10–x17 | a0–a7 | Argument registers |
+| x10–x17 | a0–a7 | Function arguments |
 | x18–x27 | s2–s11 | Saved registers |
 | x28–x31 | t3–t6 | Temporary registers |
 
-### Important Register Categories
+### Important Registers
 
-**1. Temporary Registers (t0–t6)**
+- `a0–a7`: Used to pass function arguments.
+- `a0–a1`: Used for function return values.
+- `ra`: Stores the return address.
+- `sp`: Points to the stack.
+- `t0–t6`: Temporary registers.
+- `s0–s11`: Saved registers.
 
-Used for temporary calculations. The calling function does not need to preserve their values.
+## 5. Practical Experiment – Sum of Numbers from 1 to 9 Using ABI
 
-**2. Saved Registers (s0–s11)**
+### Experiment Objective
 
-Used to store values that must be preserved across function calls.
+To write a C program that calls a custom RISC-V assembly function to calculate the sum of numbers from 1 to 9 and execute the program using the Spike simulator.
 
-**3. Argument Registers (a0–a7)**
+### Step 1: Clone the RISC-V Workshop Repository
 
-Used to pass function arguments. Registers a0 and a1 are also used for return values.
+First, I cloned the RISC-V workshop collateral repository into the Ubuntu environment.
 
----
+Command:
 
-## 5. Understanding XLEN in RISC-V
-
-XLEN represents the width of the integer registers in a RISC-V architecture.
-
-| Architecture | Register Width | Address Size |
-|---|---|---|
-| RV32I | 32 bits | 32 bits |
-| RV64I | 64 bits | 64 bits |
-
-### RV32 Architecture
-
-- Uses 32-bit integer registers.
-- Supports 32-bit base integer operations.
-- Commonly used in embedded applications.
-
-### RV64 Architecture
-
-- Uses 64-bit integer registers.
-- Supports 64-bit base integer operations.
-- Suitable for systems requiring larger address spaces and data widths.
-
----
-
-## 6. Memory Organization in RISC-V
-
-Memory is organized into individual byte-addressable locations.
-
-Important points:
-- One byte contains 8 bits.
-- A halfword contains 16 bits.
-- A word contains 32 bits.
-- A doubleword contains 64 bits.
-- Every byte has its own memory address.
-
-### Example: Memory Storage
-
-Consider the 32-bit hexadecimal value:
-
-`0x12345678`
-
-It occupies four consecutive memory locations.
-
-| Address | Stored Data |
-|---|---|
-| 1000 | 78 |
-| 1001 | 56 |
-| 1002 | 34 |
-| 1003 | 12 |
-
-This example follows little-endian byte ordering.
-
-## 7. Little-Endian Representation
-
-Little-endian is a memory arrangement in which the least significant byte is stored at the lowest memory address.
-
-Example:
-
-```text
-32-bit value = 0x12345678
-
-Memory Address     Data
-     1000           78
-     1001           56
-     1002           34
-     1003           12
+```bash
+git clone https://github.com/kunalg123/riscv_workshop_collaterals.git
 ```
 
-**Key Point:** The least significant byte is stored first in memory.
+Navigate into the repository:
 
----
-
-## 8. RISC-V Load and Store Instructions
-
-RISC-V follows a load-store architecture.
-
-This means arithmetic operations are generally performed using registers, while separate instructions transfer data between memory and registers.
-
-### Load Instructions
-
-| Instruction | Function |
-|---|---|
-| LB | Load signed byte |
-| LBU | Load unsigned byte |
-| LH | Load signed halfword |
-| LHU | Load unsigned halfword |
-| LW | Load signed word |
-| LWU | Load unsigned word (RV64I) |
-| LD | Load doubleword (RV64I) |
-
-### Store Instructions
-
-| Instruction | Function |
-|---|---|
-| SB | Store byte |
-| SH | Store halfword |
-| SW | Store word |
-| SD | Store doubleword (RV64I) |
-
-### Example Assembly Code
-
-```asm
-ld   x8, 16(x23)
-add  x8, x24, x8
-sd   x8, 8(x23)
+```bash
+cd riscv_workshop_collaterals
 ```
 
-Explanation:
+Explore the available folders and files:
 
-1. `LD` loads data from memory into register x8.
-2. `ADD` adds the contents of x24 and x8.
-3. `SD` stores the result into memory.
+```bash
+ls
+```
 
----
+The repository contains the required workshop files, scripts, testbench and toolchain-related resources.
 
-## 9. RISC-V Function Calling Convention
+**Screenshot – Repository Setup**
 
-The function calling convention defines how one function transfers control and data to another function.
+![Repository Setup](images/01_repository_setup.webp)
 
-Important registers:
+### Step 2: Create the C Program
 
-| Register | Purpose |
-|---|---|
-| a0–a7 | Function arguments |
-| a0–a1 | Return values |
-| ra | Return address |
-| sp | Stack pointer |
-| s0–s11 | Preserved registers |
-| t0–t6 | Temporary registers |
+Create a C source file named `1to9_custom.c`.
 
-### Example: Function Call
+Command:
+
+```bash
+leafpad 1to9_custom.c &
+```
+
+Write the following C program:
 
 ```c
-int add(int a, int b)
-{
-    return a + b;
-}
+#include<stdio.h>
 
-int main()
-{
-    int result = add(10, 20);
-    return 0;
+extern int load(int x, int y);
+
+int main() {
+    int result = 0;
+    int count = 9;
+
+    result = load(0x0, count+1);
+
+    printf("Sum of number from 1 to %d is %d\n",
+           count, result);
 }
 ```
 
-In a typical RISC-V calling convention:
-- The first argument is passed through a0.
-- The second argument is passed through a1.
-- The return value is placed in a0.
+### Explanation
 
----
+- `#include<stdio.h>` – Includes the standard input/output library.
+- `extern int load(int x, int y);` – Declares an external assembly function.
+- `result` – Stores the returned sum.
+- `count = 9` – Specifies the upper limit.
+- `load(0x0, count+1)` – Calls the assembly function with two arguments.
+- `printf()` – Displays the calculated result.
 
-## 10. Understanding Stack and Stack Pointer
+**Important:** The first argument is passed through `a0`, and the second argument is passed through `a1` according to the RISC-V calling convention.
 
-The stack is a memory area used to manage function calls and local data.
+**Screenshot – C Program**
 
-The stack pointer (`sp`) identifies the current top of the stack.
+![C Program](images/02_c_program.webp)
 
-Important concepts:
-- Stack allocation.
-- Stack deallocation.
-- Saving registers.
-- Restoring registers.
-- Function call management.
+### Step 3: Write the RISC-V Assembly Function
 
-The standard RISC-V ABI requires 16-byte stack alignment at procedure entry.
+Create an assembly file named `load.S`.
 
----
+Command:
 
-## 11. Practical Learning and Experiments
+```bash
+leafpad load.S &
+```
 
-The following practical activities help understand the concepts introduced in this session.
+Write the following assembly code:
 
-| Experiment | Description |
+```asm
+.section .text
+.global load
+.type load, @function
+
+load:
+    add a4, a0, zero
+    add a2, a0, a1
+    add a3, a0, zero
+
+loop:
+    add a4, a3, a4
+    addi a3, a3, 1
+    blt a3, a2, loop
+
+    add a0, a4, zero
+    ret
+```
+
+### Explanation of Assembly Instructions
+
+| Instruction | Description |
 |---|---|
-| Experiment 1 | Identifying RISC-V registers and ABI names |
-| Experiment 2 | Understanding RV32 and RV64 register widths |
-| Experiment 3 | Exploring little-endian memory representation |
-| Experiment 4 | Analyzing load and store instructions |
-| Experiment 5 | Understanding function arguments and return values |
-| Experiment 6 | Exploring stack pointer operations |
+| `add` | Adds two register values |
+| `addi` | Adds an immediate value to a register |
+| `blt` | Branches if the first register is less than the second |
+| `ret` | Returns from the function |
+| `zero` | Register that always contains zero |
 
-### Practical Screenshot Documentation
+### Working of the Assembly Program
 
-Add your actual screenshots below the corresponding headings.
+1. `a0` receives the first argument (0).
+2. `a1` receives the second argument (10).
+3. `a4` is initialized to zero to store the accumulated sum.
+4. `a2` stores the loop limit.
+5. `a3` acts as the loop counter.
+6. The loop adds the counter value to the accumulated sum.
+7. `blt` checks the loop condition.
+8. The final sum is copied into `a0`.
+9. `ret` returns the result to the C program.
 
-### 1. Application Binary Interface – Basic Understanding
+**Screenshot – Assembly Program**
 
-<!-- Add your screenshot here -->
+![Assembly Program](images/03_assembly_program.webp)
 
-### 2. RISC-V Register Names and Their Functions
+### Step 4: Execute the Program Using Spike
 
-<!-- Add your screenshot here -->
+After creating both the C and assembly files, execute the program using the Spike RISC-V simulator.
 
-### 3. RV32 and RV64 – Understanding XLEN
+Command:
 
-<!-- Add your screenshot here -->
+```bash
+spike pk 1to9_custom.o
+```
 
-### 4. Memory Organization and Addressing
+### Output
 
-<!-- Add your screenshot here -->
+```text
+bbl loader
+Sum of number from 1 to 9 is 45
+```
 
-### 5. Little-Endian Data Representation
+**Expected Result:**
 
-<!-- Add your screenshot here -->
+```text
+1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = 45
+```
 
-### 6. RISC-V Load and Store Instructions
+The program successfully executed and displayed the expected sum.
 
-<!-- Add your screenshot here -->
+**Screenshot – Execution Output**
 
-### 7. Function Calling Convention
+![Execution Output](images/04_execution_output.webp)
 
-<!-- Add your screenshot here -->
+## 6. Understanding the RISC-V Disassembly
 
-### 8. Stack Pointer and Register Operations
+Disassembly is the process of converting machine-code instructions into human-readable assembly instructions.
 
-<!-- Add your screenshot here -->
+It helps us understand how the compiler translates program operations into RISC-V instructions.
+
+In this experiment, I explored the generated RISC-V disassembly and observed instructions such as:
+
+- `jal` – Jump and Link.
+- `neg` – Negation pseudo-instruction.
+- `jr` – Jump Register.
+- `slli` – Shift Left Logical Immediate.
+- `bne` – Branch if Not Equal.
+- `addi` – Add Immediate.
+- `ret` – Return from function.
+
+These instructions help us understand how the processor executes program operations at the assembly level.
+
+**Screenshot – RISC-V Disassembly**
+
+![RISC-V Disassembly](images/05_disassembly.webp)
+
+## 7. Function Calling Convention – Working Flow
+
+The following flow explains how the C program communicates with the assembly function.
+
+```text
+        C Program
+            |
+            v
+    Call load(0, 10)
+            |
+            v
+  Pass Arguments Through
+       a0 and a1
+            |
+            v
+    Assembly Function
+            |
+            v
+    Execute Addition Loop
+            |
+            v
+     Calculate Sum = 45
+            |
+            v
+    Store Result in a0
+            |
+            v
+      Return to C Program
+            |
+            v
+       Print Result
+            |
+            v
+       Output = 45
+```
+
+## 8. Tools and Technologies Used
+
+| Tool | Purpose |
+|---|---|
+| Ubuntu | Linux development environment |
+| Oracle VirtualBox | Runs the Ubuntu virtual machine |
+| Leafpad | Writing C and assembly source files |
+| RISC-V GNU Toolchain | Compiling and generating RISC-V code |
+| Spike Simulator | Simulating RISC-V program execution |
+| RISC-V ISA | Instruction set architecture |
+
+## 9. Key Learnings
+
+Through this practical session, I learned:
+
+1. The importance of ABI in communication between software components.
+2. How RISC-V registers are identified using ABI names.
+3. How function arguments are passed through `a0` and `a1`.
+4. How an external assembly function is declared and called from C.
+5. How assembly instructions perform arithmetic operations.
+6. How loops and branch instructions work in RISC-V.
+7. How the assembly function returns its result through `a0`.
+8. How to execute a RISC-V program using the Spike simulator.
+9. How to understand generated RISC-V assembly and disassembly.
+
+## 10. Conclusion
+
+Day 2 provided practical knowledge of the Application Binary Interface and RISC-V function calling conventions.
+
+By implementing the sum-of-numbers experiment, I understood how a C program communicates with an assembly function through registers, how arithmetic operations are performed using RISC-V instructions, and how the final result is returned to the calling program.
+
+The successful execution of the program using the Spike simulator helped me understand the connection between high-level C programming and low-level RISC-V assembly instructions.
+
+## 11. References
+
+- [RISC-V MYTH – Reference Repository](https://github.com/ananyarf/RISC-V-MYTH/)
+- [RISC-V Workshop Collaterals](https://github.com/kunalg123/riscv_workshop_collaterals)
+- [RISC-V International](https://riscv.org/)
+- [RISC-V Specifications](https://riscv.org/technical/specifications/)
 
 ---
 
-## 12. Key Takeaways
+**Day 2 Completed – Application Binary Interface (ABI)**
 
-After completing Day 2, I understood:
-
-1. The purpose of Application Binary Interface.
-2. The difference between API and ABI.
-3. RISC-V register names and their functions.
-4. The difference between RV32 and RV64.
-5. How data is stored in memory.
-6. Little-endian byte ordering.
-7. Load and Store instruction operations.
-8. Function calling conventions.
-9. Stack pointer and register preservation.
-
-## 13. Conclusion
-
-Day 2 provided a deeper understanding of the Application Binary Interface and its role in RISC-V processor architecture. Learning register conventions, memory organization, load-store operations, and function calls builds the foundation for understanding RISC-V assembly programming and processor execution.
-
----
-
-**Learning Journey:** RISC-V Architecture | ABI | Registers | Memory Organization | Load & Store | Function Calling Conventions
-
-**Next:** Day 03 – RISC-V Instruction Set and Assembly Programming
+*Learning RISC-V architecture through practical implementation and simulation.*
