@@ -297,7 +297,6 @@ Branch hazards can be handled using techniques such as:
 
 In this implementation, squashing techniques are used to prevent incorrect instructions from updating the processor state.
 
-![Branch Hazard](images/day5_branch_hazard.png)
 
 ---
 
