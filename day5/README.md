@@ -63,10 +63,6 @@ This overlapping execution improves instruction throughput.
 3. **Improved Performance:** Overlapping instruction execution improves overall processing efficiency.
 4. **Efficient Execution:** The processor does not need to wait for every instruction to finish before beginning the next one.
 
-### Pipelining Architecture
-
-![Pipelining Architecture](images/day5_pipelining_architecture.png)
-
 ---
 
 ## 2. Pipelining the RISC-V CPU
@@ -106,8 +102,6 @@ Pipeline stages are represented using timing markers such as:
 
 Signals can be transferred between stages using the appropriate pipeline timing references.
 
-![RISC-V Pipeline Stages](images/day5_pipeline_stages.png)
-
 ---
 
 ## 3. Three-Cycle Valid Signal
@@ -133,7 +127,6 @@ When an instruction enters the pipeline, its validity is tracked as it moves thr
 
 An instruction is allowed to update architectural state only when its valid condition is satisfied.
 
-![Three Cycle Valid Signal](images/day5_three_cycle_valid_signal.png)
 
 ---
 
@@ -155,8 +148,6 @@ The following conditions are considered:
 4. Only valid instructions should generate meaningful processor updates.
 
 This ensures that unnecessary operations are prevented during pipelined execution.
-
-![Invalid Instruction Handling](images/day5_invalid_instruction_handling.png)
 
 ---
 
@@ -181,7 +172,6 @@ The existing single-cycle RISC-V processor is modified to distribute its operati
 
 Signals required by later stages are carried forward using TL-Verilog timing references.
 
-![RISC-V Retiming](images/day5_retiming.png)
 
 ---
 
@@ -206,8 +196,6 @@ A data hazard occurs when an instruction depends on the result of an earlier ins
 ### 6.3 Control Hazard
 
 A control hazard occurs when the processor encounters a branch or jump instruction that changes the normal program execution sequence.
-
-![Types of Pipeline Hazards](images/day5_pipeline_hazards.png)
 
 ---
 
@@ -243,8 +231,6 @@ The RAW hazard can be handled using register bypassing (forwarding).
 
 Instead of waiting for the result to be written into the register file, the required result is forwarded directly from the appropriate pipeline stage.
 
-![RAW Hazard](images/day5_raw_hazard.png)
-
 ---
 
 ## 8. Register Bypassing
@@ -272,8 +258,6 @@ With register bypassing, the ADD result can be forwarded to the SUB instruction.
 - Avoids unnecessary waiting for register writeback.
 - Improves pipeline efficiency.
 - Helps maintain correct instruction execution.
-
-![Register Bypassing](images/day5_register_bypassing.png)
 
 ---
 
@@ -338,8 +322,6 @@ When a branch changes the program flow, instructions that were fetched from the 
 - Maintains correct program execution.
 - Helps resolve branch-related pipeline problems.
 
-![Instruction Squashing](images/day5_instruction_squashing.png)
-
 ---
 
 ## 11. Load and Store Instructions
@@ -384,8 +366,6 @@ For Load instructions, the memory data is transferred to the destination registe
 
 For Store instructions, the register data is written into the selected memory location.
 
-![Load Store Architecture](images/day5_load_store_architecture.png)
-
 ---
 
 ## 12. Implementation of Data Memory
@@ -410,8 +390,6 @@ The memory interface is connected to the processor's execution and control logic
 3. Obtain the data from the source register.
 4. Write the data into the selected memory location.
 
-![Data Memory Implementation](images/day5_data_memory_implementation.png)
-
 ---
 
 ## 13. Testing Load and Store Instructions
@@ -430,8 +408,6 @@ The main objective is to verify whether data is correctly transferred between th
 - Check the overall processor execution.
 
 The results can be observed through the Makerchip visualization and simulation waveforms.
-
-![Load Store Verification](images/day5_load_store_verification.png)
 
 ---
 
@@ -546,15 +522,16 @@ Add your actual Makerchip simulation screenshots and waveform captures below.
 
 **Makerchip Simulation:**
 
-![Makerchip Simulation](images/day5_makerchip_simulation.png)
+<img width="959" height="476" alt="riscvday5" src="https://github.com/user-attachments/assets/78517198-37b3-488a-ad8a-c282953bbb8f" />
+
 
 **Pipeline Waveform:**
 
-![Pipeline Waveform](images/day5_pipeline_waveform.png)
+<img width="953" height="474" alt="riscvday5waveform1" src="https://github.com/user-attachments/assets/a885c142-4e36-48f0-b03e-dcdb57bf159d" />
 
-**Final Output:**
+<img width="959" height="472" alt="riscvday5wave2" src="https://github.com/user-attachments/assets/275b0abb-817c-4a4a-a539-b8294f723e7d" />
 
-![Final RISC-V Output](images/day5_final_output.png)
+<img width="959" height="485" alt="riscvday5wave5" src="https://github.com/user-attachments/assets/313d600d-9888-40c7-9e66-4a3373d516ec" />
 
 ---
 
