@@ -574,13 +574,6 @@ The five-day RISC-V MYTH workshop helped build a foundation in processor archite
 4. [TL-Verilog](https://www.redwoodeda.com/)
 5. [VLSI System Design](https://www.vlsisystemdesign.com/)
 
-## Acknowledgements
 
-I would like to express my sincere gratitude to the mentors and organizers of the RISC-V MYTH workshop for providing the opportunity to explore RISC-V processor architecture and practical hardware design.
-
-Special thanks to:
-
-- Kunal Ghosh – VLSI System Design
-- Steve Hoover – Redwood EDA
 
 
