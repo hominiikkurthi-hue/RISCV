@@ -465,8 +465,6 @@ Operation:
 | Destination register | rd | rd |
 | Main purpose | Direct jump | Indirect jump |
 
-![JAL and JALR Implementation](images/day5_jal_jalr_implementation.png)
-
 ---
 
 ## 15. Complete Pipelined RISC-V Core
@@ -521,7 +519,7 @@ Add your actual Makerchip simulation screenshots and waveform captures below.
 
 **Makerchip Simulation:**
 
-<img width="959" height="476" alt="riscvday5" src="https://github.com/user-attachments/assets/78517198-37b3-488a-ad8a-c282953bbb8f" 
+<img width="959" height="476" alt="riscvday5" src="https://github.com/user-attachments/assets/78517198-37b3-488a-ad8a-c282953bbb8f" />
 
 <img width="959" height="467" alt="riscvday545" src="https://github.com/user-attachments/assets/02438a1f-2408-465f-bf02-cc5a272f6a8b" />
 
