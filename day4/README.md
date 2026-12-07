@@ -61,9 +61,9 @@ The processor follows a sequence of operations to execute an instruction.
 **Image 1 – RISC-V CPU Block Diagram**
 
 
-![RISC-V CPU Architecture](images/riscv_cpu_diagram.png)
+<img width="1038" height="540" alt="01_risc_v_block_diagram" src="https://github.com/user-attachments/assets/330c3d0f-b75c-43d2-83bb-e9f5c9e2b2fa" />
 
-*Figure 1: Basic RISC-V CPU Microarchitecture*
+
 
 ---
 
@@ -505,8 +505,8 @@ The integrated processor must ensure that the correct instruction, operands, con
 The following image represents the integrated RISC-V CPU design.
 
 <!-- Insert the actual complete CPU core diagram from the reference repository -->
+<img width="959" height="478" alt="riscvday4" src="https://github.com/user-attachments/assets/0980b803-a6dc-4ca8-88ee-d5cb644197ab" />
 
-![Complete RISC-V CPU](images/riscv_core.png)
 
 *Figure 2: Complete RISC-V CPU Core*
 
