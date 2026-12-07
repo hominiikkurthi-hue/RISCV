@@ -508,10 +508,6 @@ The following image represents the integrated RISC-V CPU design.
 <img width="959" height="478" alt="riscvday4" src="https://github.com/user-attachments/assets/0980b803-a6dc-4ca8-88ee-d5cb644197ab" />
 
 
-*Figure 2: Complete RISC-V CPU Core*
-
----
-
 ## 12. Verification of the RISC-V CPU
 
 ### 12.1 Introduction
