@@ -60,7 +60,6 @@ The processor follows a sequence of operations to execute an instruction.
 
 **Image 1 – RISC-V CPU Block Diagram**
 
- 
 
 ![RISC-V CPU Architecture](images/riscv_cpu_diagram.png)
 
