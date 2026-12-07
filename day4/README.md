@@ -603,23 +603,10 @@ Waveform visualization provides information about signal transitions during simu
 
 It helps understand the timing relationship between processor signals and observe changes during instruction execution.
 
-<!-- Insert the corresponding waveform image -->
+<img width="955" height="497" alt="image" src="https://github.com/user-attachments/assets/9d9015ea-0da3-4f39-85bb-5da77b3133b1" />
 
-![RISC-V CPU Waveform](images/riscv_waveform.png)
+<img width="959" height="503" alt="image" src="https://github.com/user-attachments/assets/6a4255b4-d3b5-48c6-a3d5-efa32f423a21" />
 
-*Figure 4: RISC-V CPU Waveform*
-
-### 13.3 Final Simulation Result
-
-The expected result of the sum-of-numbers test is 45.
-
-The simulation output is checked against this expected value to determine whether the processor executes the test program correctly.
-
-<!-- Insert the actual final successful simulation output image -->
-
-![Final Simulation Result](images/final_output.png)
-
-*Figure 5: Final RISC-V CPU Verification Result*
 
 ---
 
